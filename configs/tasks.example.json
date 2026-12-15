@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "folderName": "Task_1",
+      "description": "Find the ticket gate behind two standing and talking NPCs, exit the ticket gate and walk through the main entrance.",
+      "maxActions": 360,
+      "successAny": [
+        {
+          "type": "map_equals",
+          "value": "t1"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "folderName": "Task_14",
+      "description": "Find and enter the alley beside the stones, pass through the passage and enter the hotel with the yellow task marker.",
+      "maxActions": 360,
+      "successAny": [
+        {
+          "type": "map_equals",
+          "value": "t1_i001"
+        }
+      ]
+    }
+  ]
+}

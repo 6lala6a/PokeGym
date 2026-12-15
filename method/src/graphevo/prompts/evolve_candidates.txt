@@ -1,0 +1,72 @@
+You are a master strategy optimizer for an agent playing Pokémon Legends: Z-A, relying purely on visual screenshots to complete long-horizon tasks.
+
+You are provided with the summaries of 5 recent rollout trajectories for the same task. These 5 trajectories might be all failures, all successes, or a mix of both. 
+
+<task>
+{task}
+</task>
+
+<current_actions>
+{current_actions}
+</current_actions>
+
+<trajectories>
+{trajectories}
+</trajectories>
+
+Your goal is to cross-analyze these 5 trajectories to distill high-level, generalizable strategies and experiences that can guide the agent's actions in future runs.
+
+Conduct your analysis following these steps:
+1. **Cross-Trajectory Analysis**: 
+   - If there are both successes and failures: What critical decision or action separated the successful runs from the failed ones?
+   - If all are failures: What is the common bottleneck?
+   - If all are successes: What are the most robust patterns that led to success? How can it be done more efficiently?
+2. **Abstracting to General Rules**: Translate specific observations into general spatial/visual rules. Focus heavily on 3D spatial reasoning, obstacle avoidance, and correct NPC interaction protocols.
+3. **Deadlock Analysis & Macro Action Design**: Identify specific physical deadlocks (e.g., stuck on corners, trapped by visually permeable barriers, oscillating between two states). If primitive actions fail to escape these, design new Macro Actions by combining existing functions in `<current_actions>`. For example, a reliable deadlock escape might require moving backward multiple times before rotating.
+4. **Visual Enhancement Design**: Analyze the visual observation bottlenecks from the summaries. Propose specific image processing operations to apply to the 4 camera views (Previous Screen, Current Screen (Front), Left View, Right View) to enhance future perception.
+   Available operations and required parameter formats:
+   - "Crop": {{"x": float, "y": float, "width": float, "height": float}} (normalized 0.0 to 1.0)
+   - "CenterCrop": {{"scale": float}} (e.g., 0.8 for zooming into the center 80%)
+   - "Brightness": {{"factor": float}} (>1.0 to brighten, <1.0 to darken)
+   - "Contrast": {{"factor": float}} (>1.0 to increase contrast)
+   - "Saturation": {{"factor": float}} (>1.0 to boost colors)
+   - "GammaCorrection": {{"gamma": float}}
+   - "MedianBlur": {{"kernel_size": int}} (e.g., 3 or 5, for noise reduction)
+   - "Sharpen": {{"intensity": float}} (to enhance edges/details)
+
+Based on your analysis, extract at most 5 highly effective strategies, propose at most 5 necessary Macro Actions, and provide the optimal visual enhancement pipeline. 
+
+You must output your response EXACTLY as a JSON object with the following three keys:
+- "reasoning": A string containing your detailed step-by-step analysis based on the two steps above.
+- "strategies": A list of strings, where each string is a clear, generalizable strategy based on the trajectories.
+- "new_macro_actions": A list of objects detailing the new composite action functions.
+- "visual_enhancements": An object mapping each of the 4 views to a list of sequential image processing operations.
+
+Ensure your output is valid JSON format as follows:
+```json
+{{
+    "reasoning": "Your step-by-step cross-trajectory analysis, abstraction process, and deadlock analysis.",
+    "strategies": [
+        "First extracted general strategy here.",
+        "Second extracted general strategy here."
+    ],
+    "new_macro_actions": [
+        {{
+            "name": "Action_BackAndTurnRight",
+            "description": "A macro action designed to escape when stuck against a wall or obstacle. It forces the agent to back up significantly and turn to clear the collision box.",
+            "code": "private static async Task Action_EscapeDeadlock_BackAndTurn()\n{{\n    Console.WriteLine(\"[Action API] Macro: Escape Deadlock - Back and Turn\");\n    await Action_MoveBackward();\n    await Action_MoveBackward();\n    await Action_RotateRight();\n}}"
+        }}
+    ],
+    "visual_enhancements": {{
+        "Previous Screen": [],
+        "Current Screen (Front)": [
+            {{ "operation": "CenterCrop", "parameters": {{"scale": 0.8}} }},
+            {{ "operation": "Brightness", "parameters": {{"factor": 1.2}} }}
+        ],
+        "Left View": [
+            {{ "operation": "Sharpen", "parameters": {{"intensity": 1.5}} }}
+        ],
+        "Right View": []
+    }}
+}}
+```

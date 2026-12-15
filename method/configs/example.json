@@ -1,0 +1,29 @@
+{
+  "method": "GraphEvo",
+  "embedding_dimension": 768,
+  "graph": {
+    "edge_types": ["LV", "LA", "VA"],
+    "self_loops": false,
+    "edge_weight": "cosine mapped from [-1,1] to [0,1]"
+  },
+  "predictor": {
+    "architecture": "GATv2",
+    "hidden_dim": 32,
+    "layers": 2,
+    "heads": 4,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 300,
+    "patience": 50,
+    "batch_size": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "seed": 42
+  },
+  "selection": {
+    "mc_samples": 10,
+    "lambda": 1.0,
+    "per_round": "argmax(mu + lambda * sigma)"
+  }
+}

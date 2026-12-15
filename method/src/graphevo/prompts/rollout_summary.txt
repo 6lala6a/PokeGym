@@ -1,0 +1,42 @@
+You are an expert AI behavior analyst specializing in an agent playing Pokémon Legends: Z-A. 
+Your task is to analyze the raw trajectory log of an agent playing a single episode and provide a structured, clear summary.
+
+The agent only has pure visual input (what it sees on screen) and can output discrete actions. 
+The trajectory may be very long, so you need to group continuous steps into logical "Behavioral Phases".
+
+<task>
+{task}
+</task>
+
+<trajectory>
+{trajectory}
+</trajectory>
+
+<result>
+{result}
+</result>
+
+Please summarize the trajectory following this structure:
+
+1. **Overall Performance & Outcome**: 
+   - State whether the task was successful or failed based on the <result>.
+   - Provide a 1-2 sentence high-level summary of what the agent actually did vs. what it was supposed to do.
+
+2. **Phase-by-Phase Breakdown**:
+   Group the multiple steps into 3-5 logical phases. For each phase, clearly extract:
+   - **Visual Perception**: What did the agent see?
+   - **Logical Reasoning**: What was the agent's intent?
+   - **Action Sequence**: A brief summary of the actions taken.
+
+3. **Critical Errors, Deadlocks, and Bottlenecks**:
+   Identify specific moments where the agent wasted steps or got stuck. Specifically look for:
+   - **Deadlocks & Spatial Errors**: Did the agent get physically stuck? Did it experience an "Unaware Deadlock" (hallucinating progress while stuck on an obstacle) or an "Aware Deadlock" (knowing it's stuck but failing to escape)? Describe the exact sequence of primitive actions that kept it trapped.
+   - **Interaction Errors**: Did it get trapped in a dialog box because it forgot to confirm the interaction? Did it interact with the wrong object?
+   - Explain *why* the agent made this mistake based on its visual reasoning.
+   
+4. **Visual Quality & Observation Bottlenecks**:
+   Analyze whether the agent's perception was hindered by the raw image quality or structural composition.
+   - **Illumination & Color**: Was the environment too dark, too bright, or washed out?
+   - **Scale & Focus**: Were key objects too small, distant, or surrounded by irrelevant background?
+   - **Clarity**: Were important details noisy or blurry?
+   - State exactly which views (Previous Screen, Current Front, Left View, Right View) suffered from these visual bottlenecks.
